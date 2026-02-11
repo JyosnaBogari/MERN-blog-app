@@ -1,0 +1,112 @@
+### User register  [user]
+POST http://localhost:4000/user-api/users 
+Content-Type: application/json
+
+{
+    "firstName":"Radhika",
+    "lastName":"Bogari",
+    "email":"radhika.bogari@example.com",
+    "password":"radhika123",
+    "profileImageUrl":"https://example.com/profile1-image.jpg"
+}
+
+### author register [author]
+POST http://localhost:4000/author-api/users
+Content-Type: application/json
+
+{
+    "firstName":"ashwini",
+    "lastName":"rayidi",
+    "email":"rayidi.ashwini@example.com",
+    "password":"ashwini123",
+    "profileImageUrl":"https://example.com/ashwini-profile.jpg"
+}
+
+
+### login 
+GET http://localhost:4000/common-api/authenticate
+Content-Type: application/json
+
+{
+    "email":"rayidi.ashwitha@example.com",
+    "password":"rayidiashwitha12345"
+
+}
+
+### create article  (AUTHOR)
+POST http://localhost:4000/author-api/articles
+Content-Type: application/json
+
+{
+    "author":"698adc52ce872d2f6e5881dc",
+    "title":"Web Application",
+    "category":"Development",
+    "content":"This is Web application by mern teck stack."
+}
+
+### read articles by an author id [author-api]
+GET http://localhost:4000/author-api/articles/698cb68c7e4534f43f074fa4
+
+### update article [author]
+PUT http://localhost:4000/author-api/articles
+Content-Type: application/json
+
+{
+    "author":"698adc52ce872d2f6e5881dc",
+    "articleId":"698cba0af5d275203fc5a833",
+    "title":"Web Application",
+    "category":"Development Technology",
+    "content":"This is Web application by mern teck stack"
+}
+### DELETE ARTICLE [author]
+DELETE http://localhost:4000/author-api/articles
+Content-Type: application/json
+
+{
+    "author":"698cb68c7e4534f43f074fa4",
+    "articleId":"698cb6f27e4534f43f074fa9"
+}
+
+### logout from the particualr cookie
+GET http://localhost:4000/common-api/logout
+
+### get all articles in[user-api]
+GET http://localhost:4000/user-api/articles
+
+### adding comment to an partcular author
+PUT http://localhost:4000/user-api/articles/698cba0af5d275203fc5a833
+Content-Type: application/json
+
+{
+    "author":"698adc52ce872d2f6e5881dc",
+    "comment":"good application"
+}
+
+### invalid path/url
+GET http://localhost:4000/hello
+
+### block user
+PUT http://localhost:4000/admin-api/blockuser
+Content-Type: application/json
+
+{
+    "userId":"6989eac68c81f4d6eb34fe37"
+}
+### unblock user
+PUT http://localhost:4000/admin-api/unblockuser
+Content-Type: application/json
+
+{
+    "userId":"6989eac68c81f4d6eb34fe37"
+}
+
+### changing password
+PUT http://localhost:4000/common-api/change-password
+Content-Type: application/json
+
+{
+    "email":"rayidi.ashwitha@example.com",
+    "password":"ashwitha123",
+    "newpassword":"rayidiashwitha12345"
+
+}
